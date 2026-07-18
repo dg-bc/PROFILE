@@ -67,12 +67,13 @@
                     </a>
                 </p>
                 <ul class="project-points">
-                    <li>模块化实现迷你 RISC-V 单周期 NPC（IFU / IDU / EXU / LSU / WBU），Verilator + DPI-C 实现访存与仿真终止</li>
+                    <li>完成支持 RV32E 的模块化单周期 NPC（IFU / IDU / EXU / LSU / WBU），使用 Verilator + DPI-C 实现访存与仿真终止</li>
                     <li>为 NPC 仿真实现 MMIO 地址解码、串口与 RTC 时钟，跑通 am-kernels cpu-tests、riscv-tests 与 Hello World</li>
                     <li>NEMU 侧扩展至 RV32IM，实现 itrace / mtrace / ftrace 全套追踪 + iringbuf，并搭建 NEMU↔Spike 逐条 DiffTest</li>
                     <li>将 NEMU 的表达式求值 / 监视点 / sdb 移植到 NPC，仅重接 4 个后端原语即复用全部前端逻辑</li>
                     <li>搭建 NPC↔NEMU 逐条 DiffTest，以 DiffTest + itrace 驱动完成 RV32E 指令集实现与验收</li>
                 </ul>
+                <p class="project-insight"><strong>开发体会：</strong>Debug 方法与工具在硬件开发中与设计思路同等重要。以逐条 DiffTest + itrace 替代“看 PC、查反汇编、反推行为”的手工调试后，每条指令的错误都能自动定位、可回溯，验证精力也从逐条排查转向把握全局功能与性能的正确性。</p>
                 <div class="project-tags">
                     <span class="tag">RISC-V</span>
                     <span class="tag">Verilator</span>

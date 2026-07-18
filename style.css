@@ -1716,6 +1716,20 @@ body {
     line-height: 1.6;
 }
 
+.project-insight {
+    margin: 0 0 1rem;
+    padding: 0.9rem 1rem;
+    background: #f7f9ff;
+    border-left: 3px solid #667eea;
+    border-radius: 0 8px 8px 0;
+    color: #4a5568;
+    line-height: 1.7;
+}
+
+.project-insight strong {
+    color: #2d3748;
+}
+
 .project-tags {
     display: flex;
     flex-wrap: wrap;
