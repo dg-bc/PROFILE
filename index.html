@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="饶辅天，北京工业大学电子科学与技术专业本科生。数字芯片设计、FPGA 实现与 RISC-V 处理器开发。">
+    <meta name="description" content="饶辅天，北京工业大学电子科学与技术专业本科生。关注数字芯片设计与计算机体系结构，参与 FPGA 原型验证，开发 HDLBits for VS Code。">
     <title>饶辅天 · 数字芯片设计与计算机体系结构</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,6 +12,7 @@
         <a href="#top" class="brand"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Futian Rao</a>
         <nav aria-label="主导航">
             <a href="#projects">项目</a>
+            <a href="#experience">经历</a>
             <a href="#awards">荣誉</a>
             <a href="#blog-posts">文章</a>
             <a href="#gallery">生活</a>
@@ -24,7 +25,7 @@
                 <div class="bio">
                     <h1 id="name">饶辅天</h1>
                     <p class="field">数字芯片设计与计算机体系结构</p>
-                    <p class="summary">我是北京工业大学信息科学技术学院电子科学与技术专业的本科生。我用 Verilog 设计数字电路，在 FPGA 上实现了 AES 协处理器，也在「一生一芯」计划中搭建了 <span class="nowrap">RISC-V</span> 处理器。</p>
+                    <p class="summary">我是北京工业大学电子科学与技术专业 2027 届本科生，已获中国科学院信息工程研究所直博拟录取资格。最近我在做 FPGA 并行流水设计，也在维护 Verilog 练习扩展 HDLBits for VS Code。</p>
                     <div class="links">
                         <a class="primary" href="mailto:3555957586@qq.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 7L22 6"/></svg>联系我</a>
                         <a href="https://github.com/dg-bc" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
@@ -38,16 +39,44 @@
                             <circle cx="32" cy="298" r="4"/><circle cx="74" cy="336" r="4"/><circle cx="12" cy="58" r="4"/><circle cx="70" cy="56" r="4"/><circle cx="535" cy="94" r="4"/><circle cx="504" cy="310" r="4"/>
                         </g>
                     </svg>
-                    <img src="assets/images/avatar.webp" alt="饶辅天" width="960" height="720" fetchpriority="high">
+                    <img src="assets/images/portrait-2026.webp" alt="饶辅天" width="960" height="720" fetchpriority="high">
                 </div>
             </div>
         </section>
 
         <section class="wrap block" id="projects">
-            <h2>项目经历</h2>
+            <h2>项目与作品</h2>
             <div class="projects">
                 <article>
-                    <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 1 1-8 0zM8 6H3q0 6 6 6m7-6h5q0 6-6 6m-3 2v6m-4 0h8"/></svg>集创赛国家级二等奖</span></div>
+                    <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM3 16h18v4H3zM6 8v8m6-8v8m6-8v8"/></svg><span>本科毕业设计 · 2026.12</span></div>
+                    <h3>多模式 AES 并行流水加速器</h3>
+                    <p>在 FPGA 上设计多路加解密流水线，研究怎样让数据持续送入计算单元。单路和双路设计已通过功能仿真，整板吞吐率待实测。</p>
+                    <div class="tools">FPGA · RTL · AXI · HBM</div>
+                    <details>
+                        <summary>设计与验证</summary>
+                        <ul class="project-points">
+                            <li>支持 128、192 和 256 位密钥，覆盖 ECB、CBC 和 CTR 三种工作模式。</li>
+                            <li>用相同输入对比单路和双路设计，记录从作业启动到结果写回所需的时钟周期。</li>
+                            <li>下一步在 FPGA 上验证多路并行时的时序和存储带宽，分别测量算核与端到端吞吐率。</li>
+                        </ul>
+                    </details>
+                </article>
+                <article>
+                    <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 8h18M10 11l-3 3 3 3m4-6 3 3-3 3"/></svg><span>已上架 · v0.7.8</span></div>
+                    <h3>HDLBits for VS Code</h3>
+                    <p>我做了一个非官方扩展，可以在编辑器里读题、写 Verilog、提交到 HDLBits 官网判题，再对照返回的波形检查代码。</p>
+                    <div class="tools">JavaScript · VS Code · Verilog</div>
+                    <div class="resources">
+                        <a href="https://marketplace.visualstudio.com/items?itemName=SiliconToughGuy.hdlbits-practice" target="_blank" rel="noopener noreferrer">扩展商店<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+                        <a href="https://github.com/SiliconToughGuy/vscode-hdlbits" target="_blank" rel="noopener noreferrer">项目源码<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+                    </div>
+                    <details>
+                        <summary>练习与复盘</summary>
+                        <p>扩展覆盖 182 道题，用旭日图展示 34 个知识点的练习进度。草稿、提交记录和官网返回的波形保存在本地，可以回看不同版本的解法。</p>
+                    </details>
+                </article>
+                <article>
+                    <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 1 1-8 0zM8 6H3q0 6 6 6m7-6h5q0 6-6 6m-3 2v6m-4 0h8"/></svg>2025 集创赛国家级二等奖</span></div>
                     <h3>AES 协处理器的 FPGA 实现</h3>
                     <p>作为队长，我负责 RTL 设计和 FPGA 实现。计入主机通信开销后，协处理器在 <span class="nowrap">50 MHz</span> 下的吞吐率为 <span class="nowrap">228 Mbit/s</span>。</p>
                     <div class="tools">Verilog RTL · FPGA · APB</div>
@@ -58,21 +87,21 @@
                         <ul class="project-points">
                             <li>完成全部 RTL 设计与 FPGA 硬件实现，主导协处理器从算法验证到硬件部署的全流程</li>
                             <li>支持 ECB / CBC / CTR 三种模式与 128 / 192 / 256 位可变密钥长度，兼容 APB 总线接口</li>
-                            <li>50 MHz 时的吞吐率为 228 Mbit/s（包含与主机通信开销）</li>
+                            <li>在 XSim 中通过 37 组测试，并在 Artix-7 开发板上验证了 APB 总线读写</li>
                             <li>自主设计 UART 控制的下位机，用于验证 APB 总线时序和算核功能</li>
                             <li>通过拆分流水线解决 FPGA 综合中的建立时间违例，完成时序收敛</li>
                         </ul>
                     </details>
                 </article>
                 <article>
-                    <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span>一生一芯 · C5 收尾中</span></div>
+                    <div class="meta"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span>一生一芯 · RV32E</span></div>
                     <h3>RISC-V 处理器设计与验证</h3>
-                    <p>实现了支持 RV32E 的单周期处理器，用 NEMU 逐条比对指令执行结果，通过了 cpu-tests 和 riscv-tests 等测试。</p>
+                    <p>实现了支持 RV32E 的单周期处理器，通过了 cpu-tests 和 RV32E 指令测试。对纯计算程序，用 NEMU 逐条比对寄存器和程序计数器。</p>
                     <div class="tools">RISC-V · Verilator · NEMU · DiffTest</div>
                     <div class="resources"><a href="https://fa45epzd9c7.feishu.cn/base/FdHYbYxi6aAHCwsFmJAcRdrUnNg?table=blkaeS8RokdAkvxB" target="_blank" rel="noopener noreferrer">学习记录<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a> <a href="https://space.bilibili.com/449962148/lists/7219591?type=season" target="_blank" rel="noopener noreferrer">视频合集<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
                     <details>
                         <summary>实现细节</summary>
-                        <p>2026 年 1 月开始参加，已通过预学习答辩，完成 D 阶段与 C1–C4。</p>
+                        <p>第一轮完成了 PA1、PA2 和 C2 的处理器验收。2026 年 12 月，我搭好了独立的实验环境，准备从 E 阶段开始第二轮学习。</p>
                         <ul class="project-points">
                             <li>完成支持 RV32E 的模块化单周期 NPC（IFU / IDU / EXU / LSU / WBU），使用 Verilator + DPI-C 实现访存与仿真终止</li>
                             <li>为 NPC 仿真实现 MMIO 地址解码、串口与 RTC 时钟，跑通 am-kernels cpu-tests、riscv-tests 与 Hello World</li>
@@ -84,6 +113,33 @@
                     </details>
                 </article>
             </div>
+        </section>
+
+        <section class="wrap block" id="experience">
+            <h2>学习与实习经历</h2>
+            <ol class="experience">
+                <li>
+                    <time datetime="2026-09">2026.09</time>
+                    <div>
+                        <h3>中国科学院信息工程研究所 · 直博拟录取</h3>
+                        <p>推免专业为计算机系统结构，研究方向为开源芯片架构。</p>
+                    </div>
+                </li>
+                <li>
+                    <time datetime="2026-07">2026.07 起</time>
+                    <div>
+                        <h3>中国科学院信息工程研究所 · FPGA 实习</h3>
+                        <p>参与跨 FPGA 通信链路的调试和性能测试，完成 PCIe 通信测试报告。随后用 Vivado 验证了两个可重配置模块的实现兼容性。</p>
+                    </div>
+                </li>
+                <li>
+                    <time datetime="2026-07">2026 年暑期</time>
+                    <div>
+                        <h3>北京工业大学 · LiteX 工作实习</h3>
+                        <p>在 iceSugar 开发板上搭建 20 MHz 的 LiteX 片上系统，完成硬件配置和 BIOS 烧录，通过串口验证了命令行交互。</p>
+                    </div>
+                </li>
+            </ol>
         </section>
 
         <section class="wrap block" id="awards">

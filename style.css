@@ -74,7 +74,7 @@ h1 { font-size: clamp(48px, 4.5vw, 64px); letter-spacing: .04em; line-height: 1.
     height: auto;
     aspect-ratio: 1.13;
     object-fit: cover;
-    object-position: 66% center;
+    object-position: center;
     border-radius: 16px;
     box-shadow: 0 12px 32px #25216516;
 }
@@ -85,8 +85,7 @@ h1 { font-size: clamp(48px, 4.5vw, 64px); letter-spacing: .04em; line-height: 1.
 h2 { font-size: 26px; margin-bottom: 24px; display: flex; gap: 12px; align-items: center; }
 h2::before { content: ""; background: var(--brand); width: 4px; height: 1em; border-radius: 2px; }
 .projects, .posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.projects { align-items: start; }
-.projects:not(:has(details[open])) { align-items: stretch; }
+.projects:has(details[open]) { align-items: start; }
 article { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px 0; }
 .meta { color: var(--accent); font-size: 14px; font-weight: 550; }
 .meta > .icon { width: 30px; height: 30px; stroke-width: 1.55; }
@@ -110,6 +109,17 @@ details[open] { padding-bottom: 24px; }
 .project-points { padding-left: 20px; }
 .project-points li, .project-points + p { margin-top: 12px; }
 .project-points li::marker { color: var(--accent); }
+
+article > .tools:has(+ details) { margin-bottom: 16px; }
+@media (min-width: 761px) {
+    article > .tools:has(+ details) { margin-bottom: 60px; }
+}
+.experience { padding: 0; list-style: none; }
+.experience li { display: grid; grid-template-columns: 160px 1fr; gap: 24px; }
+.experience li + li { margin-top: 24px; }
+.experience time { color: var(--accent); font-weight: 550; }
+.experience h3 { font-size: 18px; margin: 0 0 6px; }
+.experience p { color: var(--body); }
 
 /* 荣誉、文章、照片 */
 .awards { padding: 0; list-style: none; }
@@ -156,6 +166,8 @@ footer .links a:first-child { margin-right: auto; }
     h3 { font-size: 20px; }
     .projects, .posts { grid-template-columns: minmax(0, 1fr); }
     article { font-size: 15px; padding-top: 20px; }
+    .experience li { grid-template-columns: 1fr; gap: 6px; }
+    .experience time { font-size: 14px; }
     .awards li { flex-direction: column; gap: 0; }
     .awards li span:last-child { font-size: 14px; }
     .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
